@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-digital
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.digitalagencyprocurementcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-digital")
+  (:iri-base "https://itonami.cloud/ns/digital-agency-procurement-compliance#")
+
+  (class :digital-agency-procurement-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:digital-agency-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :digital-agency-procurement-compliance/entityId)
+    (:required [:digital-agency-procurement-compliance/entityId :digital-agency-procurement-compliance/legalName :digital-agency-procurement-compliance/corporateNumber :digital-agency-procurement-compliance/registrationDate :digital-agency-procurement-compliance/gBizIdStatus :digital-agency-procurement-compliance/hasGovCloudAccess :digital-agency-procurement-compliance/governorId :digital-agency-procurement-compliance/registrationId])
+    (:invariant "An OperatorEntity must have a valid corporateNumber matching the 13-digit Japanese format before any GBizIdRegistration can be created.")
+    (:meaning "Defines the validated intake schema for operator onboarding, ensuring corporate-number format and gBizID eligibility preconditions are met b"))
+
+  (class :digital-agency-procurement-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:digital-agency-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :digital-agency-procurement-compliance/phaseId)
+    (:required [:digital-agency-procurement-compliance/phaseId :digital-agency-procurement-compliance/phaseName :digital-agency-procurement-compliance/sequenceOrder :digital-agency-procurement-compliance/estimatedDurationDays :digital-agency-procurement-compliance/isBlocking :digital-agency-procurement-compliance/lastTransitionTimestamp :digital-agency-procurement-compliance/entityId])
+    (:invariant "A ProcurementPhase transition is only valid if the current phase's isBlocking flag is false and the target phase's sequenceOrder is exactly")
+    (:meaning "Enforces the state-machine invariants of the procurement lifecycle as modeled in phase.cljk, preventing illegal phase skips or backward tran"))
+
+  (class :digital-agency-procurement-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:digital-agency-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :digital-agency-procurement-compliance/governorId)
+    (:required [:digital-agency-procurement-compliance/governorId :digital-agency-procurement-compliance/governorVersion :digital-agency-procurement-compliance/evaluationScore :digital-agency-procurement-compliance/lastEvaluationTimestamp :digital-agency-procurement-compliance/isAutomated :digital-agency-procurement-compliance/auditLedgerEnabled :digital-agency-procurement-compliance/ledgerEntryId])
+    (:invariant "ComplianceGovernor.evaluationScore must always be in [0.0, 1.0], and if isAutomated is true, auditLedgerEnabled must also be true.")
+    (:meaning "Guarantees that compliance evaluation scores remain within bounds and that automated governors cannot override manual audit decisions."))
+
+  (class :digital-agency-procurement-compliance/ServiceCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:digital-agency-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :digital-agency-procurement-compliance/catalogEntryId)
+    (:required [:digital-agency-procurement-compliance/catalogEntryId :digital-agency-procurement-compliance/serviceName :digital-agency-procurement-compliance/catalogTier :digital-agency-procurement-compliance/technicalBaselineLevel :digital-agency-procurement-compliance/publicationDate :digital-agency-procurement-compliance/isActive :digital-agency-procurement-compliance/entityId])
+    (:invariant "A ServiceCatalogEntry eligibility flag requires the operator's gBizIdLevel to be at least the catalogTier's minimum required level.")
+    (:meaning "Validates that an operator's technical baseline and gBizID level meet the minimum requirements for any ServiceCatalogEntry they are flagged"))
+
+  (class :digital-agency-procurement-compliance/GbizIdRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:digital-agency-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :digital-agency-procurement-compliance/registrationId)
+    (:required [:digital-agency-procurement-compliance/registrationId :digital-agency-procurement-compliance/gBizIdLevel :digital-agency-procurement-compliance/applicationDate :digital-agency-procurement-compliance/approvalDate :digital-agency-procurement-compliance/expiryDate :digital-agency-procurement-compliance/isRenewal])
+    (:invariant "Once AuditLedgerEntry.isImmutable is set to true, no subsequent mutation of payloadHash, eventTimestamp, or actorIdentifier is permitted.")
+    (:meaning "Enforces the append-only, tamper-evident property of the audit ledger as required by :audit-ledger in required-technologies."))
+
+  (class :digital-agency-procurement-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:digital-agency-procurement-compliance/DomainGovernedArtifact])
+    (:primary-key :digital-agency-procurement-compliance/ledgerEntryId)
+    (:required [:digital-agency-procurement-compliance/ledgerEntryId :digital-agency-procurement-compliance/eventType :digital-agency-procurement-compliance/eventTimestamp :digital-agency-procurement-compliance/actorIdentifier :digital-agency-procurement-compliance/payloadHash :digital-agency-procurement-compliance/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger record capturing a compliance event, decision, or state transition for traceability."))
+
+  (relation :digital-agency-procurement-compliance/operatorProcurementPhases
+    (:from :digital-agency-procurement-compliance/OperatorEntity)
+    (:to :digital-agency-procurement-compliance/ProcurementPhase)
+    (:foreign-key :digital-agency-procurement-compliance/entityId))
+
+  (relation :digital-agency-procurement-compliance/governorEvaluatesOperator
+    (:from :digital-agency-procurement-compliance/ComplianceGovernor)
+    (:to :digital-agency-procurement-compliance/OperatorEntity)
+    (:foreign-key :digital-agency-procurement-compliance/governorId))
+
+  (relation :digital-agency-procurement-compliance/operatorCatalogEligibility
+    (:from :digital-agency-procurement-compliance/OperatorEntity)
+    (:to :digital-agency-procurement-compliance/ServiceCatalogEntry)
+    (:foreign-key :digital-agency-procurement-compliance/entityId))
+
+  (relation :digital-agency-procurement-compliance/gBizIdRegistrationForOperator
+    (:from :digital-agency-procurement-compliance/GbizIdRegistration)
+    (:to :digital-agency-procurement-compliance/OperatorEntity)
+    (:foreign-key :digital-agency-procurement-compliance/registrationId))
+
+  (relation :digital-agency-procurement-compliance/auditLedgerRecordsGovernor
+    (:from :digital-agency-procurement-compliance/AuditLedgerEntry)
+    (:to :digital-agency-procurement-compliance/ComplianceGovernor)
+    (:foreign-key :digital-agency-procurement-compliance/ledgerEntryId))
+
+  (action :digital-agency-procurement-compliance/register-gbizid-application
+    (:target :digital-agency-procurement-compliance/GbizIdRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new gBizID registration record for an operator, setting applicationDate and initial status."))
+
+  (action :digital-agency-procurement-compliance/evaluate-compliance-readiness
+    (:target :digital-agency-procurement-compliance/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a full compliance evaluation run against the governor's ruleset, updating evaluationScore and lastEvaluationTimestamp."))
+
+  (action :digital-agency-procurement-compliance/advance-procurement-phase
+    (:target :digital-agency-procurement-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an operator's procurement lifecycle to the next phase, updating sequenceOrder and lastTransitionTimestamp."))
+
+  (action :digital-agency-procurement-compliance/record-audit-ledger-event
+    (:target :digital-agency-procurement-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry capturing a compliance event for traceability and public-spend transparency."))
+
+  (action :digital-agency-procurement-compliance/flag-catalog-eligibility
+    (:target :digital-agency-procurement-compliance/ServiceCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a service-catalog entry as eligible for a specific operator based on technical baseline and gBizID level alignment."))
+
+)
