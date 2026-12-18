@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-jpn-digital" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.digitalagencyprocurementcompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166jpndigital" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166JpnDigi" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Digital Agency GovTech Procurement Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for navigating Digital Agency (デジタル庁) government-cloud procurement compliance, gBizID registration, and Gov-Cloud/ISMAP service-catalog standards for independent operators entering the Japane" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/digital-agency-procurement-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-JPN-DIGITAL Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-JPN-DIGITAL: cloud-itonami-iso3166-jpn-digital" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166JpnDigitalToRepositoryAnchor",
+    "fromObject": "Iso3166JpnDigitalSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166JpnDigitalToCanonicalParent",
+    "fromObject": "Iso3166JpnDigitalSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-jpn-digital-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "OperatorEntity": "entityId",
-  "ProcurementPhase": "phaseId",
-  "ComplianceGovernor": "governorId",
-  "ServiceCatalogEntry": "catalogEntryId",
-  "GbizIdRegistration": "registrationId",
-  "AuditLedgerEntry": "ledgerEntryId"
+  "Iso3166JpnDigitalSchemeEntry": "schemeEntryId",
+  "Iso3166JpnDigitalConceptNode": "conceptNodeId",
+  "Iso3166JpnDigitalCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166JpnDigitalReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-gbizid-application": {
-    "objectType": "GbizIdRegistration",
-    "primaryKey": "registrationId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166JpnDigitalSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "evaluate-compliance-readiness": {
-    "objectType": "ComplianceGovernor",
-    "primaryKey": "governorId"
+  "register-concept-node": {
+    "objectType": "Iso3166JpnDigitalConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-procurement-phase": {
-    "objectType": "ProcurementPhase",
-    "primaryKey": "phaseId"
-  },
-  "record-audit-ledger-event": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "ledgerEntryId"
-  },
-  "flag-catalog-eligibility": {
-    "objectType": "ServiceCatalogEntry",
-    "primaryKey": "catalogEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166JpnDigitalCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

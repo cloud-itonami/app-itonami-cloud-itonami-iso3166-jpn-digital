@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Iso3166JpnDigitalSchemeEntry } from './Iso3166JpnDigitalSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernor {
+export namespace Iso3166JpnDigitalReceipt {
   export type PropertyKeys =
-    | 'auditLedgerEnabled'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evaluationScore'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorVersion'
-    | 'isAutomated'
-    | 'lastEvaluationTimestamp'
-    | 'ledgerEntryId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly evaluatedOperators: OperatorEntity.ObjectSet;
-    readonly recordedGovernor: $SingleLinkAccessor<AuditLedgerEntry>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166JpnDigitalSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditLedgerEnabled: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace ComplianceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluationScore'
-     */
-    readonly evaluationScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace ComplianceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorVersion'
+     *   display name: 'ReceiptId'
      */
-    readonly governorVersion: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluationTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly lastEvaluationTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ledgerEntryId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ComplianceGovernor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernor, ComplianceGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166JpnDigitalReceipt, Iso3166JpnDigitalReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
-  > = $Osdk.Instance<ComplianceGovernor, OPTIONS, K>;
+    K extends keyof Iso3166JpnDigitalReceipt.Props = keyof Iso3166JpnDigitalReceipt.Props,
+  > = $Osdk.Instance<Iso3166JpnDigitalReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
+    K extends keyof Iso3166JpnDigitalReceipt.Props = keyof Iso3166JpnDigitalReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernor extends $ObjectTypeDefinition {
+export interface Iso3166JpnDigitalReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Iso3166JpnDigitalReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernor.ObjectSet;
-    props: ComplianceGovernor.Props;
-    linksType: ComplianceGovernor.Links;
-    strictProps: ComplianceGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'ComplianceGovernor';
-    description: 'An independent Digital Procurement Compliance Governor instance that evaluates operator readiness against Digital Agency standards, modeled from governor.cljk.';
-    displayName: 'Compliance Governor';
+    objectSet: Iso3166JpnDigitalReceipt.ObjectSet;
+    props: Iso3166JpnDigitalReceipt.Props;
+    linksType: Iso3166JpnDigitalReceipt.Links;
+    strictProps: Iso3166JpnDigitalReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166JpnDigitalReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-JPN-DIGITAL.';
+    displayName: 'ISO3166-JPN-DIGITAL Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedOperators: $ObjectMetadata.Link<OperatorEntity, true>;
-      recordedGovernor: $ObjectMetadata.Link<AuditLedgerEntry, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166JpnDigitalSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      auditLedgerEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluationScore'
-       */
-      evaluationScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorVersion'
+       *   display name: 'ReceiptId'
        */
-      governorVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'RepositoryAnchorId'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluationTimestamp'
+       *   display name: 'RootCid'
        */
-      lastEvaluationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'SchemeEntryId'
        */
-      ledgerEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernor';
+    rid: 'ri.Iso3166JpnDigitalReceipt';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernor = {
+export const Iso3166JpnDigitalReceipt = {
   type: 'object',
-  apiName: 'ComplianceGovernor',
+  apiName: 'Iso3166JpnDigitalReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernor',
+    rid: 'ri.Iso3166JpnDigitalReceipt',
   },
-} satisfies ComplianceGovernor & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernor;
+} satisfies Iso3166JpnDigitalReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166JpnDigitalReceipt;
