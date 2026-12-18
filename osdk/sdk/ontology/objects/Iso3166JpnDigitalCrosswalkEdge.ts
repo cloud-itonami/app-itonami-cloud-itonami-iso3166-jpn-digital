@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorEntity } from './OperatorEntity.js';
+import type { Iso3166JpnDigitalConceptNode } from './Iso3166JpnDigitalConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceCatalogEntry {
+export namespace Iso3166JpnDigitalCrosswalkEdge {
   export type PropertyKeys =
-    | 'catalogEntryId'
-    | 'catalogTier'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'publicationDate'
-    | 'serviceName'
-    | 'technicalBaselineLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly eligibleOperator: $SingleLinkAccessor<OperatorEntity>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166JpnDigitalConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogEntryId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CatalogTier'
+     *   display name: 'ConceptNodeId'
      */
-    readonly catalogTier: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace ServiceCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace ServiceCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicalBaselineLevel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly technicalBaselineLevel: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,38 @@ export namespace ServiceCatalogEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceCatalogEntry, ServiceCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Iso3166JpnDigitalCrosswalkEdge,
+    Iso3166JpnDigitalCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceCatalogEntry.Props = keyof ServiceCatalogEntry.Props,
-  > = $Osdk.Instance<ServiceCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166JpnDigitalCrosswalkEdge.Props = keyof Iso3166JpnDigitalCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166JpnDigitalCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceCatalogEntry.Props = keyof ServiceCatalogEntry.Props,
+    K extends keyof Iso3166JpnDigitalCrosswalkEdge.Props = keyof Iso3166JpnDigitalCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166JpnDigitalCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceCatalogEntry';
-  primaryKeyApiName: 'catalogEntryId';
+  apiName: 'Iso3166JpnDigitalCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceCatalogEntry.ObjectSet;
-    props: ServiceCatalogEntry.Props;
-    linksType: ServiceCatalogEntry.Links;
-    strictProps: ServiceCatalogEntry.StrictProps;
-    requiredProps: 'catalogEntryId';
-    apiName: 'ServiceCatalogEntry';
-    description: 'A Gov-Cloud or ISMAP service-catalog entry that an operator may qualify for, representing a digital-government procurement opportunity.';
-    displayName: 'Service Catalog Entry';
+    objectSet: Iso3166JpnDigitalCrosswalkEdge.ObjectSet;
+    props: Iso3166JpnDigitalCrosswalkEdge.Props;
+    linksType: Iso3166JpnDigitalCrosswalkEdge.Links;
+    strictProps: Iso3166JpnDigitalCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166JpnDigitalCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-JPN-DIGITAL concepts to external registries.';
+    displayName: 'ISO3166-JPN-DIGITAL Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +163,30 @@ export interface ServiceCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      eligibleOperator: $ObjectMetadata.Link<OperatorEntity, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166JpnDigitalConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'catalogEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CatalogTier'
+       *   display name: 'ConceptNodeId'
        */
-      catalogTier: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +196,15 @@ export interface ServiceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +220,33 @@ export interface ServiceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceName'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicalBaselineLevel'
+       *   display name: 'TargetConceptCode'
        */
-      technicalBaselineLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +260,23 @@ export interface ServiceCatalogEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceCatalogEntry';
+    rid: 'ri.Iso3166JpnDigitalCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'catalogEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceCatalogEntry = {
+export const Iso3166JpnDigitalCrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceCatalogEntry',
+  apiName: 'Iso3166JpnDigitalCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'catalogEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceCatalogEntry',
+    rid: 'ri.Iso3166JpnDigitalCrosswalkEdge',
   },
-} satisfies ServiceCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as ServiceCatalogEntry;
+} satisfies Iso3166JpnDigitalCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Iso3166JpnDigitalCrosswalkEdge;
